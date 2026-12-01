@@ -16,8 +16,8 @@ import java.util.Map;
 
 /**
  * Consumidor de las DLQs: registra el motivo del fallo (cabecera x-death) para auditoria.
- * Por defecto NO arranca (mensajeria.rabbit.dead-letter.consumer-auto-startup=false) para
- * que los mensajes fallidos queden visibles en la DLQ; puede activarse por configuracion.
+ * Arranca segun mensajeria.rabbit.dead-letter.consumer-auto-startup (variable
+ * DLQ_CONSUMER_ENABLED); desactivado, los mensajes fallidos quedan visibles en la DLQ.
  */
 @Component
 public class DeadLetterConsumer {

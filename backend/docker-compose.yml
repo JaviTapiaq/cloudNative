@@ -132,6 +132,8 @@ services:
       - "8084:8084"
     environment:
       <<: *rabbitmq-env
+      # false = los mensajes fallidos se quedan en las DLQ (para mostrarlos en la consola)
+      DLQ_CONSUMER_ENABLED: ${DLQ_CONSUMER_ENABLED:-true}
     depends_on: *depends-rabbitmq
     mem_limit: 512m
     restart: unless-stopped
@@ -176,6 +178,7 @@ services:
       ANALITICA_URL: http://ms-analitica:8085/api/analitica
       KAFKA_ADMIN_URL: http://ms-kafka-admin:8086/api/kafka-admin
       BFF_ENFORCE_ROLES: ${BFF_ENFORCE_ROLES:-false}
+      BFF_CORS_ORIGINS: ${BFF_CORS_ORIGINS:-http://localhost:4200}
     depends_on:
       - ms-clientes
       - ms-productos

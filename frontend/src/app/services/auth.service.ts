@@ -16,7 +16,7 @@ export class AuthService {
 
   logout(): void {
     this.msalService.logoutRedirect({
-      postLogoutRedirectUri: 'http://localhost:4200/login',
+      postLogoutRedirectUri: `${window.location.origin}/login`,
     });
   }
 

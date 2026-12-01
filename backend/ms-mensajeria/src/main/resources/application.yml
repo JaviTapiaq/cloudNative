@@ -31,9 +31,10 @@ mensajeria:
   rabbit:
     dead-letter:
       exchange: pedidos360.dlx
-      # Si es false, los mensajes quedan en las DLQ para inspeccionarlos
+      # true: se consumen las DLQ y cada mensaje fallido queda registrado en el log.
+      # false: los mensajes quedan en las DLQ para inspeccionarlos
       # (consola de RabbitMQ o GET /api/admin/queues/{nombre}).
-      consumer-auto-startup: false
+      consumer-auto-startup: ${DLQ_CONSUMER_ENABLED:true}
 
     # Eventos de dominio publicados por ms-pedidos (topic exchange)
     eventos:

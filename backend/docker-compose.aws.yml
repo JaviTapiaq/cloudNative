@@ -1,0 +1,28 @@
+# Pedidos360 - Complemento para el despliegue en AWS EC2: HTTPS delante del frontend.
+# El login con Microsoft (MSAL) exige HTTPS fuera de localhost.
+#
+# En el .env de la EC2:
+#   APP_DOMAIN=<ip-con-guiones>.sslip.io
+#   BFF_CORS_ORIGINS=https://<ip-con-guiones>.sslip.io
+#   COMPOSE_FILE=docker-compose.yml:docker-compose.aws.yml
+#
+# Requiere los puertos 80 y 443 abiertos en el Security Group.
+
+services:
+  # Proxy inverso: obtiene y renueva el certificado de Let's Encrypt para APP_DOMAIN
+  caddy:
+    image: caddy:2-alpine
+    container_name: pedidos360-caddy
+    command: caddy reverse-proxy --from ${APP_DOMAIN:?Falta APP_DOMAIN en .env} --to frontend:80
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - caddy-data:/data    # certificados: sobreviven a reinicios
+    depends_on:
+      - frontend
+    mem_limit: 128m
+    restart: unless-stopped
+
+volumes:
+  caddy-data:

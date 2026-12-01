@@ -28,8 +28,6 @@ export interface Pedido {
 export class PedidoService {
   private http = inject(HttpClient);
   private baseUrl = `${environment.apiUrl}/pedidos`;
-  // private baseUrl = 'https://n9mfpgvsah.execute-api.us-east-1.amazonaws.com/api/pedidos'; // AWS (ya no se utiliza)
-
   getAll(): Observable<Pedido[]> {
     return this.http.get<Pedido[]>(this.baseUrl);
   }

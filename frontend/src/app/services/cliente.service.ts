@@ -22,8 +22,6 @@ export interface Cliente {
 export class ClienteService {
   private http = inject(HttpClient);
   private baseUrl = `${environment.apiUrl}/clientes`;
-  // private baseUrl = 'https://n9mfpgvsah.execute-api.us-east-1.amazonaws.com/api/clientes'; // AWS (ya no se utiliza)
-
   getAll(): Observable<Cliente[]> {
     return this.http.get<Cliente[]>(this.baseUrl);
   }

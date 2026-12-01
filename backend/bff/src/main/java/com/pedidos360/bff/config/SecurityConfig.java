@@ -32,6 +32,10 @@ public class SecurityConfig {
     @Value("${bff.idaas.audience}")
     private String audience;
 
+    // Origenes del frontend autorizados por CORS (localhost y, en la nube, el dominio publico)
+    @Value("${bff.cors.allowed-origins}")
+    private List<String> allowedOrigins;
+
     @Bean
     public JwtDecoder jwtDecoder() {
         NimbusJwtDecoder decoder = NimbusJwtDecoder.withJwkSetUri(jwksUri).build();
@@ -64,7 +68,7 @@ public class SecurityConfig {
     @Bean
     public CorsConfigurationSource corsConfigurationSource() {
         CorsConfiguration config = new CorsConfiguration();
-        config.setAllowedOrigins(List.of("http://localhost:4200"));
+        config.setAllowedOrigins(allowedOrigins);
         config.setAllowedMethods(List.of("GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"));
         config.setAllowedHeaders(List.of("*"));
         config.setAllowCredentials(true);
